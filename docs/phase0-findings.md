@@ -10,7 +10,7 @@ Discovery for the portfolio build plan, 2026-12-01, on `main` at `c1f7114`.
 | Database | Supabase Postgres, Drizzle ORM. `drizzle/` has only the first migration; later changes are SQL/TS scripts in `scripts/` |
 | Jobs | BullMQ + Upstash Redis, `src/worker.ts`; inline fallback when Redis is unreachable |
 | Text AI | Groq (`src/lib/ai/llm.ts`, default `llama-3.3-70b-versatile`) |
-| Voice AI | ElevenLabs Agents over SIP, default LLM `claude-haiku-5-5`, language `bs` |
+| Voice AI | ElevenLabs Agents over SIP, default LLM `claude-haiku-5-5` (switching to `gemini-3.8-flash`, see plan change 5), language `bs` |
 | Hosting | None. Development runs locally with ngrok (`npm run voice:tunnel`) |
 
 ## Baseline
@@ -79,7 +79,7 @@ Agreed with the owner on 2026-12-01:
 2. **Failover scope:** new web/SIP-test sessions, not live phone numbers (see above).
 3. **Hosting:** Azure Container Apps (web + worker) on Azure for Students; database stays on Supabase (free staging project), Redis on Upstash free. ADR 0002.
 4. **Eval runner:** Promptfoo. ADR 0003.
-5. **Eval models:** agent under test `claude-haiku-5-5` (same as production), simulated patient on Groq, judge `claude-sonnet-5-5`.
+5. **Models, all on free tiers:** the phone agent moves from `claude-haiku-5-5` to `gemini-3.8-flash` (accepted by ElevenLabs, free and Stable on the Gemini API), so offline evals test the production model. Simulated patient and judge on Groq (free); the judge is a different vendor from the agent to avoid self-preference. If judge agreement stays under 85%, try `gemini-4-hydrogen` as judge.
 6. **Dataset:** at least 30% Bosnian (plan floor is 20%), because real users are in BiH.
-7. Budget: default, $30/month cloud and $20 one-off eval LLM spend.
+7. **Budget: $0.** Cloud runs on Azure for Students credit and free tiers (Supabase, Upstash, Grafana Cloud). Eval LLMs use free tiers only (Gemini API, Groq), so PR runs use a sample and the full set runs nightly or by hand, within free rate limits. Live tests stay inside the ElevenLabs free plan (15 call minutes; LLM fees come out of the same credits) and Vapi free credits.
 8. `npm run evals` instead of `make evals` (npm is this stack's task runner).

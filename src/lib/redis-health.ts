@@ -14,7 +14,7 @@ export async function isRedisHostReachable(): Promise<boolean> {
   }
 }
 
-export function useInlineQueueFallback(): boolean {
+export function shouldUseInlineQueueFallback(): boolean {
   if (process.env.REMINDER_INLINE_FALLBACK === 'true') return true;
   if (process.env.REMINDER_INLINE_FALLBACK === 'false') return false;
   // `npm run worker` does not set NODE_ENV; treat non-production as dev.

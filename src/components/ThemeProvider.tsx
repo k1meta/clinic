@@ -33,6 +33,8 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const stored = localStorage.getItem(STORAGE_KEY);
     const initial: Theme = stored === 'dark' ? 'dark' : 'light';
+    // localStorage is client-only; reading it in the initializer would mismatch server HTML.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setThemeState(initial);
     applyTheme(initial);
   }, []);

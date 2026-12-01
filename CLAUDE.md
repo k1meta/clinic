@@ -82,5 +82,4 @@ npm run tunnel           # ngrok + registers the WhatsApp webhook with Meta
 - `drizzle/` contains only the first migration; later changes are in `scripts/`.
 - `scripts/migration-no-overlap.sql` is manual. Voice bookings lock per doctor anyway; other channels rely on it.
 - Analytics date ranges still use server time; set `TZ=Europe/Sarajevo` on the host.
-- ESLint reports 7 older errors (`useInlineQueueFallback` naming, two effects).
 - Branch `Money-grow-engine-shift` (waiting list, booking widget, referrals) is not merged.

@@ -5,7 +5,7 @@ Where the voice agent stands and what comes next. Update this file when a step i
 ## Status on 2026-11-23
 | Part | State |
 |------|-------|
-| Code | Voice rebuild is on `main`. Build and 26 unit tests pass; lint has 7 known errors |
+| Code | Voice rebuild is on `main`. Build and 26 unit tests pass; lint has no errors |
 | Booking backend | `npm run voice:smoke`: all checks pass against the real database |
 | ElevenLabs agent | Set up with 6 tools, initiation webhook and post-call webhook |
 | Browser call | One real booking: right time, no duplicate, transcript and summary saved |

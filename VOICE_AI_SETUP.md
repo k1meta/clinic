@@ -23,7 +23,7 @@ caller → business number → operator forwards missed calls → +387 landing n
 | `DEFAULT_CLINIC_ID` | you | clinic for browser tests; ignored in production |
 | `VOICE_ID` | you, optional | ElevenLabs voice; choose one that sounds native |
 | `VOICE_TTS_MODEL` | optional | default `eleven_v3_conversational` (supports Bosnian) |
-| `VOICE_LLM` | optional | default `claude-haiku-5-5` |
+| `VOICE_LLM` | optional | default `gemini-3.8-flash` (free on the Gemini API, so offline evals test the same model) |
 | `VOICE_SIP_USERNAME`, `VOICE_SIP_PASSWORD` | you, recommended | login for the landing number |
 
 `RETELL_WEBHOOK_SECRET` is no longer used. Missing secrets reject every request, in development too.

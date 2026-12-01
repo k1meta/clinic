@@ -38,7 +38,7 @@ async function main() {
   const options = {
     ttsModel: process.env.VOICE_TTS_MODEL ?? 'eleven_v3_conversational',
     voiceId: process.env.VOICE_ID || undefined,
-    llm: process.env.VOICE_LLM ?? 'claude-haiku-5-5',
+    llm: process.env.VOICE_LLM ?? 'gemini-3.8-flash',
     placeholders,
   };
 

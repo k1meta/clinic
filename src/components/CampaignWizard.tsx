@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, useTransition } from 'react';
+import { useState, useTransition } from 'react';
 import {
   createCampaign,
   launchCampaign,
@@ -30,7 +30,7 @@ export default function CampaignWizard({ campaigns }: Props) {
   const [isPending, startTransition] = useTransition();
   const [actionError, setActionError] = useState<string | null>(null);
   const [actionNotice, setActionNotice] = useState<string | null>(null);
-  const [preview, setPreview] = useState<AudiencePreview | null>(null);
+  const [previewResult, setPreviewResult] = useState<{ key: string; data: AudiencePreview } | null>(null);
   const [form, setForm] = useState({
     name: '',
     channel: 'whatsapp' as 'whatsapp' | 'sms' | 'email',
@@ -40,9 +40,9 @@ export default function CampaignWizard({ campaigns }: Props) {
     hasPhone: true,
   });
 
-  useEffect(() => {
-    setPreview(null);
-  }, [form.inactiveDays, form.hasEmail, form.hasPhone, form.channel]);
+  // A preview is shown only while the filters it was computed for are unchanged.
+  const previewKey = `${form.inactiveDays}|${form.hasEmail}|${form.hasPhone}|${form.channel}`;
+  const preview = previewResult?.key === previewKey ? previewResult.data : null;
 
   function buildSegmentFilter() {
     const filter: Record<string, unknown> = {};
@@ -54,8 +54,9 @@ export default function CampaignWizard({ campaigns }: Props) {
 
   function handlePreview() {
     startTransition(async () => {
+      const key = previewKey;
       const res = await previewCampaignAudience(buildSegmentFilter());
-      setPreview(res);
+      setPreviewResult({ key, data: res });
     });
   }
 

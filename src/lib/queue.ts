@@ -1,6 +1,6 @@
 import { Queue } from 'bullmq';
 import { getQueueConnection } from './redis';
-import { useInlineQueueFallback } from './redis-health';
+import { shouldUseInlineQueueFallback } from './redis-health';
 
 // --- Job data types ---
 
@@ -97,7 +97,7 @@ export async function addSendMessageJob(data: SendMessageJobData, options?: AddS
       }),
     ]);
   } catch (err) {
-    if (!useInlineQueueFallback()) throw err;
+    if (!shouldUseInlineQueueFallback()) throw err;
     console.warn('[queue] Redis unavailable — processing send-message inline');
     return runSendMessageInline(data, delay);
   }
@@ -118,7 +118,7 @@ export async function addProcessReplyJob(data: ProcessReplyJobData) {
       }),
     ]);
   } catch (err) {
-    if (!useInlineQueueFallback()) throw err;
+    if (!shouldUseInlineQueueFallback()) throw err;
     console.warn('[queue] Redis unavailable — processing process-reply inline');
     const { processButtonReply } = await import('@/jobs/process-reply');
     await processButtonReply(data);

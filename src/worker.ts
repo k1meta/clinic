@@ -3,7 +3,7 @@ config({ path: '.env.local' });
 
 import { Worker } from 'bullmq';
 import { getWorkerConnection } from '@/lib/redis';
-import { isRedisHostReachable, useInlineQueueFallback } from '@/lib/redis-health';
+import { isRedisHostReachable, shouldUseInlineQueueFallback } from '@/lib/redis-health';
 import { getSchedulerQueue } from '@/lib/queue';
 import type { SendMessageJobData, ProcessReplyJobData, SendCampaignJobData } from '@/lib/queue';
 import { processSendMessage } from '@/jobs/send-message';
@@ -34,7 +34,7 @@ async function startInlineDevScheduler() {
 
 async function main() {
   if (!(await isRedisHostReachable())) {
-    if (useInlineQueueFallback()) {
+    if (shouldUseInlineQueueFallback()) {
       console.warn('[worker] Redis host unreachable — starting inline dev scheduler');
       await startInlineDevScheduler();
       return;

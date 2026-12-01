@@ -121,9 +121,9 @@ async function runReminderScansInline() {
 
 export async function runReminderScanNow() {
   await requireAdmin();
-  const { isRedisHostReachable, useInlineQueueFallback } = await import('@/lib/redis-health');
+  const { isRedisHostReachable, shouldUseInlineQueueFallback } = await import('@/lib/redis-health');
 
-  if (!(await isRedisHostReachable()) && useInlineQueueFallback()) {
+  if (!(await isRedisHostReachable()) && shouldUseInlineQueueFallback()) {
     const { c48, c2, cPost } = await runReminderScansInline();
     return {
       success: true,
@@ -140,7 +140,7 @@ export async function runReminderScanNow() {
     return { success: true, message: 'Reminder scan queued. Check the worker log for matches.' };
   } catch (err) {
     const msg = err instanceof Error ? err.message : 'Unknown error';
-    if (useInlineQueueFallback()) {
+    if (shouldUseInlineQueueFallback()) {
       const { c48, c2, cPost } = await runReminderScansInline();
       return {
         success: true,
